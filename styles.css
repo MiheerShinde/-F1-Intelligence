@@ -1,0 +1,141 @@
+
+/* Main application */
+
+.stApp {
+    background-color: #0B0D10;
+    color: #F5F5F5;
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1600px;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #11151B;
+    border-right: 1px solid #292E36;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: #E10600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 42px;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: #B80500;
+    color: white;
+    border: none;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background: #161B22;
+    border: 1px solid #292E36;
+    border-left: 4px solid #E10600;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+[data-testid="stMetricValue"] {
+    font-weight: 700;
+    font-size: 30px;
+}
+
+/* Tabs */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 12px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: #161B22;
+    border-radius: 8px;
+    padding: 12px 20px;
+}
+
+.stTabs [aria-selected="true"] {
+    background: #E10600;
+    color: white;
+}
+
+/* Main banner */
+
+.hero-banner {
+    background: linear-gradient(
+        110deg, #310605, #161B22, #0B0D10
+    );
+    border: 1px solid #292E36;
+    border-left: 6px solid #E10600;
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 25px;
+}
+
+.hero-title {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+}
+
+.hero-subtitle {
+    font-size: 15px;
+    color: #A0A0A0;
+    margin-top: 8px;
+}
+
+/* Driver cards */
+
+.driver-card {
+    background: #161B22;
+    border: 1px solid #292E36;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+.driver-number {
+    font-size: 42px;
+    font-weight: 900;
+    opacity: 0.8;
+}
+
+.driver-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+}
+
+.driver-team {
+    color: #A0A0A0;
+    font-size: 15px;
+}
+
+/* Footer */
+
+.dashboard-footer {
+    text-align: center;
+    color: #8B949E;
+    padding: 25px;
+    border-top: 1px solid #292E36;
+    margin-top: 30px;
+    font-size: 13px;
+}
