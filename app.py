@@ -42,6 +42,7 @@ from components import (
     render_footer
 )
 
+from ml_dashboard import render_ml_dashboard
 
 
 st.set_page_config(
@@ -144,11 +145,14 @@ col1.metric("Drivers", len(drivers))
 col2.metric("Lap Records", len(laps))
 col3.metric("Teams", drivers["team_name"].nunique())
 
-tab1, tab2, tab3 = st.tabs([
+
+tab1, tab2, tab3, tab4 = st.tabs([
     "🏆 Race Results",
     "👥 Drivers",
-    "📊 Driver Comparison"
+    "📊 Driver Comparison",
+    "🧠 ML Analytics"
 ])
+
 
 with tab1:
 
