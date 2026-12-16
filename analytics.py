@@ -84,9 +84,16 @@ def get_fastest_lap_window(laps):
         valid["LapTimeSeconds"].idxmin()
     ]
 
+    # Corrected timestamp conversion
     start = pd.to_datetime(
-        fastest["date_start"], utc=True
+        fastest["date_start"],
+        format="ISO8601",
+        utc=True,
+        errors="coerce"
     )
+
+    if pd.isna(start):
+        return None, None
 
     end = start + pd.to_timedelta(
         fastest["LapTimeSeconds"],
@@ -104,8 +111,16 @@ def process_telemetry(data):
     data = data.copy()
 
     data["date"] = pd.to_datetime(
-        data["date"], utc=True
+        data["date"],
+        format="ISO8601",
+        utc=True,
+        errors="coerce"
     )
+
+    data = data.dropna(subset=["date"])
+
+    if data.empty:
+        return data
 
     data = data.sort_values("date")
 
@@ -124,13 +139,20 @@ def merge_location_speed(location, telemetry):
     location = location.copy()
     telemetry = telemetry.copy()
 
-    # Convert timestamps
+    # Convert location timestamps
     location["date"] = pd.to_datetime(
-        location["date"], utc=True
+        location["date"],
+        format="ISO8601",
+        utc=True,
+        errors="coerce"
     )
 
+    # Convert telemetry timestamps
     telemetry["date"] = pd.to_datetime(
-        telemetry["date"], utc=True
+        telemetry["date"],
+        format="ISO8601",
+        utc=True,
+        errors="coerce"
     )
 
     # Remove missing values
@@ -141,6 +163,9 @@ def merge_location_speed(location, telemetry):
     telemetry = telemetry.dropna(
         subset=["date", "speed"]
     )
+
+    if location.empty or telemetry.empty:
+        return pd.DataFrame()
 
     # Sort by timestamp
     location = location.sort_values("date")

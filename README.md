@@ -139,3 +139,59 @@ It is not affiliated with Formula 1 or its teams.
 
 ### Circuit Heatmap
 ![Heatmap](screenshots/heatmap.png)
+
+## V2.0 – Machine Learning Edition
+
+F1 Intelligence now integrates machine learning and explainable AI with historical Formula 1 racing analytics.
+
+### Machine Learning Features
+
+- Historical lap time prediction
+- Linear Regression and Random Forest Regression
+- Previous-lap baseline model
+- MAE, RMSE and R² evaluation metrics
+- Explainable AI using feature importance
+- Actual vs predicted lap time visualization
+- Driver-specific prediction analysis
+- Residual error distribution
+- Automated model evaluation
+- Downloadable prediction datasets
+
+### ML Dashboard
+
+![ML Dashboard](screenshots/ml_dashboard.png)
+
+### Model Comparison
+
+![Model Comparison](screenshots/model_comparison.png)
+
+### Explainable AI
+
+![Feature Importance](screenshots/feature_importance.png)
+
+### Prediction Analysis
+
+![Predictions](screenshots/predictions.png)
+
+### Residual Error Analysis
+
+![Residual Analysis](screenshots/residual_analysis.png)
+
+### Technical Improvements
+
+- Robust ISO8601 timestamp parsing
+- Improved handling of missing telemetry data
+- Consistent UTC timestamp processing
+- Improved circuit heatmap data processing
+
+### Limitations
+
+Models are evaluated on held-out historical lap records. Results do not guarantee accurate predictions for future or unseen races.
+
+### Live Application
+
+https://f1intelligence.streamlit.app/
+
+### Disclaimer
+
+This is an independent educational and portfolio project. It is not affiliated with Formula 1 or the FIA.
